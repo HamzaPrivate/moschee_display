@@ -36,8 +36,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const PrayerTable_1 = require("./PrayerTable");
 const MMD = __importStar(require("./ResourceDisplayer"));
 const Utility_1 = require("./Utility");
-//page reload on table click
-(_a = document.querySelector("table")) === null || _a === void 0 ? void 0 : _a.addEventListener("click", () => {
+//page reload on clock click
+(_a = document.querySelector("#clock-container")) === null || _a === void 0 ? void 0 : _a.addEventListener("click", () => {
     window.location.reload();
 });
 //page reload upon midnight+1min
@@ -47,7 +47,7 @@ const timeText = document.querySelector("#time_text");
 main();
 function main() {
     return __awaiter(this, void 0, void 0, function* () {
-        document.querySelectorAll("img").forEach(el => el.style.display = "none");
+        document.querySelectorAll("#img-container img").forEach(el => el.style.display = "none");
         yield MMD.fetchPictures();
         MMD.videoComing() ? MMD.displayVideo() : MMD.displayBroadImage();
         yield (0, PrayerTable_1.initiatePrayerTable)();

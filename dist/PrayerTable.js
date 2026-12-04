@@ -20,7 +20,6 @@ const prayerTable = document.getElementsByClassName("namaztime");
 const ikametTimes = document.getElementsByClassName("ikamet-time");
 const dzumaTime = document.querySelector(".dzuma-time");
 var fajr, ishraq, dhuhr, asr, maghrib, isha;
-var textCol = prayerTable[0].style.color;
 var isPrayerPinpointed = false;
 //var islMitternacht = document.getElementById("islamische-mitternacht")!;
 /**
@@ -62,10 +61,7 @@ exports.initiatePrayerTable = initiatePrayerTable;
 * Calculates the time remaining until the next prayer based on the current time and the prayer table.
 * The function determines the closest prayer time from the table and sets it as the target time.
 * It then calculates the time difference between the current time and the target time in hours and minutes.
-* The calculated time difference is displayed in the corresponding HTML npm error code ERR_INVALID_URL
-npm error Invalid URL
-npm error A complete log of this run can be found in: C:\Users\Hamza.Hodzic\AppData\Local\npm-cache\_logs\2026-10-17T21_24_33_690Z-debug-0.log
-hamzahodzic@NSO-NB-D33368YY:~/workspace/private/moschee_display$ element.
+* The calculated time difference is displayed in the corresponding HTML element.
 * Note: The function assumes the presence of HTML elements with IDs: "time" and "text-before-time".
 */
 function calcTimeTillPrayer() {
@@ -80,18 +76,15 @@ function calcTimeTillPrayer() {
     let cells = prayerTable;
     for (let i = 0; i < cells.length; i++) {
         let time = (_a = cells[i].textContent) === null || _a === void 0 ? void 0 : _a.split(":");
-        cells[i].style.color = textCol;
-        cells[i].parentElement.classList.remove("glass");
+        cells[i].parentElement.classList.remove("next");
         //display the time in cell red and set it as the target if the time in the cell is the closest to the current time
         if (Number(time[0]) > currentHour || (Number(time[0]) == currentHour && Number(time[1]) > currentMinute)) {
             targetDate.setHours(Number(time[0]), Number(time[1]), 0);
-            cells[i].style.color = "red";
-            cells[i].parentElement.classList.add("glass");
+            cells[i].parentElement.classList.add("next");
             break;
         }
         else if (i == cells.length - 1) {
-            cells[0].style.color = "red";
-            cells[0].parentElement.classList.add("glass");
+            cells[0].parentElement.classList.add("next");
         }
     }
     //calculate time difference

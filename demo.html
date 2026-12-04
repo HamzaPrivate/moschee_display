@@ -1,80 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="bs">
   <head>
     <title>IKRE</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="stylesheet.css" />
     <link rel="stylesheet" href="clock.css" />
   </head>
 
   <body>
     <div class="all-content">
-      <div id="tableClockContainer" class="glass">
-        <div id="clock-container" class="bt-layout-middle">
-          <table id="bt-middle-table" style="width: 85%">
-            <tbody>
-              <tr>
-                <td id="bt-top-line">
-                  <table style="display: flex; justify-content: center">
-                    <tbody>
-                      <tr>
-                        <td id="time_text"></td>
-                        <td>
-                          <table>
-                            <tbody>
-                              <tr>
-                                <td id="char1"></td>
-                              </tr>
-                              <tr>
-                                <td id="digit1"></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </td>
-                        <td>
-                          <table>
-                            <tbody>
-                              <tr>
-                                <td id="char2"></td>
-                              </tr>
-                              <tr>
-                                <td id="digit2"></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td id="bt-bot-line"></td>
-              </tr>
-            </tbody>
-          </table>
-          <div id="text-before-time" class="glass">
-            do ezana:
-            <span id="time" class="hightlight-red"></span>
+      <!-- Left: clock + prayer times -->
+      <section id="tableClockContainer" class="panel">
+        <div class="brand">
+          <img class="logo" src="pictures/misc/logo.png" alt="" />
+          <div class="brand-text">
+            <strong>Džemat Ikre</strong>
+            <span>Berlin</span>
           </div>
         </div>
+
+        <div id="clock-container" title="Klik za osvježavanje">
+          <div class="clock">
+            <span id="time_text">--:--</span>
+            <span id="digit1" class="seconds">--</span>
+          </div>
+          <div id="bt-bot-line" class="date"></div>
+          <div id="text-before-time">
+            do ezana:
+            <span id="time" class="countdown"></span>
+          </div>
+        </div>
+
         <div class="prayerdiv">
           <div class="prayer-header">
             <span class="bosnian-namaz-name">Namaz</span>
-            <span class="">Ezan</span>
-            <span class="">Ikamet</span>
+            <span>Ezan</span>
+            <span>Ikamet</span>
             <span class="arabic-namaz-name">صلاة</span>
-          </div>          
+          </div>
           <div class="sabah">
             <span class="bosnian-namaz-name">Sabah</span>
-            <span class="namaztime">05:01</span>
+            <span class="namaztime">--:--</span>
             <span class="ikamet-time">--:--</span>
             <span class="arabic-namaz-name">الفجر</span>
           </div>
-          <div class="podne selectedPrayer">
+          <div class="podne">
             <span class="bosnian-namaz-name">Podne</span>
-            <span class="namaztime hightlight-red">--:--</span>
+            <span class="namaztime">--:--</span>
             <span class="ikamet-time">--:--</span>
             <span class="arabic-namaz-name">الظهر</span>
           </div>
@@ -96,59 +75,47 @@
             <span class="ikamet-time">--:--</span>
             <span class="arabic-namaz-name">العشاء</span>
           </div>
-          <div class="izlazak">
+          <div class="izlazak extra">
             <span class="bosnian-namaz-name">Izl. Sunca</span>
             <span class="namaztime">--:--</span>
+            <span></span>
             <span class="arabic-namaz-name">الشروق</span>
           </div>
-          <div class="dzuma">
+          <div class="dzuma extra">
             <span class="bosnian-namaz-name">Džuma</span>
-            <span class="dzuma-time">14:00</span>
+            <span class="dzuma-time">--:--</span>
+            <span></span>
             <span class="arabic-namaz-name">الجمعة</span>
           </div>
         </div>
-      </div>
-      <div id="header-img-footer-container">
-        <div id="header" style="z-index: 200" class="three-d">
-          <div class="icon-text-wrapper">
+      </section>
+
+      <!-- Right: socials + posters -->
+      <section id="header-img-footer-container">
+        <header id="header">
+          <div class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
             <span>Ikre Berlin</span>
-            <img
-              style="max-width: 7vw; height: 12vh"
-              src="pictures/misc/yt.png"
-              alt="yt"
-            />
           </div>
-          <div class="icon-text-wrapper">
-            <span>dzemat_ikre.berlin </span>
-            <img
-              style="max-width: 6vw; height: 9vh; margin-left: 3%"
-              src="pictures/misc/insta.webp"
-              alt="yt"
-            />
+          <div class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8a3.1 3.1 0 100-6.2 3.1 3.1 0 000 6.2zm5.1-9.4a1.1 1.1 0 110 2.3 1.1 1.1 0 010-2.3zM12 2.2c2.7 0 3 0 4.1.1 4 .2 5.4 1.6 5.6 5.6.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.2 4-1.6 5.4-5.6 5.6-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-4-.2-5.4-1.6-5.6-5.6C2.2 15 2.2 14.7 2.2 12s0-3 .1-4.1c.2-4 1.6-5.4 5.6-5.6C9 2.2 9.3 2.2 12 2.2zm0 1.8c-2.6 0-2.9 0-4 .1-3 .1-3.8 1-3.9 3.9-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c.1 2.9 1 3.8 3.9 3.9 1.1.1 1.4.1 4 .1s2.9 0 4-.1c2.9-.1 3.8-1 3.9-3.9.1-1.1.1-1.4.1-4s0-2.9-.1-4c-.1-2.9-1-3.8-3.9-3.9-1.1-.1-1.4-.1-4-.1z"/></svg>
+            <span>dzemat_ikre.berlin</span>
           </div>
-          <div class="icon-text-wrapper">
+          <div class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-8.2h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8v8.2h3.4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-1.8-2.5V9.7a5.7 5.7 0 104.9 5.7V9a7.4 7.4 0 004.3 1.4V7.3a4.3 4.3 0 01-3.2-1.5z"/></svg>
             <span>Dzemat Ikre Berlin</span>
-            <img
-              style="max-width: 6vw; height: 8vh; margin-left: 3%"
-              src="pictures/misc/fb.png"
-              alt="yt"
-            />
-            <img
-              style="max-width: 7vw; height: 12vh"
-              src="pictures/misc/tiktok.webp"
-              alt="yt"
-            />
           </div>
-        </div>
+        </header>
         <div id="img-container">
           <div id="narrow-img-container">
-            <img id="narrow1" src="" class="fade-in-animation shadow" />
-            <img id="narrow2" src="" class="fade-in-animation shadow" />
+            <img id="narrow1" src="" class="fade-in-animation poster" alt="" />
+            <img id="narrow2" src="" class="fade-in-animation poster" alt="" />
           </div>
           <!-- // TODO1 UNCOMMENT IF BROAD IMAGES NEEDED
-          <img src="" id="broad" class="fade-in-animation shadow" /> -->
+          <img src="" id="broad" class="fade-in-animation poster" /> -->
         </div>
-      </div>
+      </section>
     </div>
     <script type="module" src="dist/main.js"></script>
   </body>

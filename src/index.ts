@@ -7,8 +7,8 @@ import {
 import * as MMD from "./ResourceDisplayer";
 import { addZero } from "./Utility";
 
-//page reload on table click
-document.querySelector("table")?.addEventListener("click", () => {
+//page reload on clock click
+document.querySelector("#clock-container")?.addEventListener("click", () => {
   window.location.reload();
 });
 //page reload upon midnight+1min
@@ -20,7 +20,7 @@ const timeText = document.querySelector("#time_text");
 main();
 
 async function main() {
-  document.querySelectorAll("img").forEach(el => el.style.display = "none")
+  document.querySelectorAll<HTMLImageElement>("#img-container img").forEach(el => el.style.display = "none")
   await MMD.fetchPictures();
   MMD.videoComing() ? MMD.displayVideo() : MMD.displayBroadImage();
   await initiatePrayerTable();
